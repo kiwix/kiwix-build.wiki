@@ -1,2 +1,46 @@
 Here you are, you want to build a custom app. Let's go.
 
+First of all, the big picture :
+- Everything will be build using kiwix-build on TravisCI ;
+- You will use a command to launch the build process on TravisCI ;
+- This build process will upload all the apks and companion file to android play console, on the "alpha" track.
+
+# Install everything and prerequisites.
+
+## Programs
+
+Yes, that's boring, but you need to install tools on your computer :
+- [Python3](https://www.python.org/downloads/)
+- [Travis](https://github.com/travis-ci/travis.rb#installation)
+
+```
+git clone https://github.com/kiwix/kiwix-build
+cd kiwix-build
+pip3 install -r requirements_make_custom_app.txt
+```
+
+## Get a travis token
+
+You will to login in travisCI and get a token to launch a build on travis
+
+```
+# Be sure you are in the kiwix-build directory
+travis login
+travis token
+```
+
+# Let's go
+
+You want to build a new version of a existing custom app to update the zim file ?
+
+First get the name of the exact customapp (I can have a look [here](https://github.com/kiwix/kiwix-android-custom))
+Then, you need the url of the zim file you want to embeded with you'r custom app. This is probably a file [here](http://download.kiwix.org/zim/)
+
+Now, you've got everything to launch a custom app build :
+
+```
+./make_custom_build.py --custom_app THE_CUSTOM_APP_TO_BUILD --zim-url THE_URL_OF_THE_ZIM_TO_INCLUDE --travis-token TRAVIS_TOKEN
+```
+
+That's all, take a coffee, compilation can take until 30 minutes to complete.
+Once everything is running, you should have all the apks associated to the alpha release of your application.
