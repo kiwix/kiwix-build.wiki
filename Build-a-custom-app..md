@@ -13,17 +13,25 @@ Yes, that's boring, but you need to install tools on your computer :
 - [Python3](https://www.python.org/downloads/)
 - [Travis](https://github.com/travis-ci/travis.rb#installation)
 
+If you are on macOs, you can install python3 using [Homebrew](https://brew.sh/) :
+```bash
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+brew install python3
 ```
+
+
+Once python3 is installed, you can clone kiwix-build and ask python to install the python modules required by `build_custom_app.py` :
+```bash
 git clone https://github.com/kiwix/kiwix-build
 cd kiwix-build
-pip3 install -r requirements_make_custom_app.txt
+pip3 install -r requirements_build_custom_app.txt
 ```
 
 ## Get a travis token
 
 You will to login in travisCI and get a token to launch a build on travis
 
-```
+```bash
 # Be sure you are in the kiwix-build directory
 travis login
 travis token
@@ -34,12 +42,12 @@ travis token
 You want to build a new version of a existing custom app to update the zim file ?
 
 First get the name of the exact customapp (I can have a look [here](https://github.com/kiwix/kiwix-android-custom))
-Then, you need the url of the zim file you want to embeded with you'r custom app. This is probably a file [here](http://download.kiwix.org/zim/)
+Then, you need the url of the zim file you want to embedded with your custom app. This is probably a file [here](http://download.kiwix.org/zim/)
 
 Now, you've got everything to launch a custom app build :
 
 ```
-./make_custom_build.py --custom_app THE_CUSTOM_APP_TO_BUILD --zim-url THE_URL_OF_THE_ZIM_TO_INCLUDE --travis-token TRAVIS_TOKEN
+./build_custom_app.py --custom_app THE_CUSTOM_APP_TO_BUILD --zim-url THE_URL_OF_THE_ZIM_TO_INCLUDE --travis-token TRAVIS_TOKEN
 ```
 
 That's all, take a coffee, compilation can take until 30 minutes to complete.
