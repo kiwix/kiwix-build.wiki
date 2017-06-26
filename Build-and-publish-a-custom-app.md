@@ -47,7 +47,7 @@ Then, you need the url of the zim file you want to embedded with your custom app
 Now, you've got everything to launch a custom app build :
 
 ```
-./build_custom_app.py --custom-app THE_CUSTOM_APP_TO_BUILD --zim-url THE_URL_OF_THE_ZIM_TO_INCLUDE --travis-token TRAVIS_TOKEN
+./build_custom_app.py --custom-app=THE_CUSTOM_APP_TO_BUILD --zim-url=THE_URL_OF_THE_ZIM_TO_INCLUDE --travis-token=TRAVIS_TOKEN
 ```
 
 That's all, take a coffee, compilation can take until 30 minutes to complete.
