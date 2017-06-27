@@ -6,20 +6,32 @@ This explains how to build a ["custom app" for Android](https://play.google.com/
 - You then just have to order [Travis](https://www.travis-ci.org/) to build and publish the custom app of your choice.
 - The build process will upload all the APKs and companion file(s) for the custom app to the Android Play administration console (in the "alpha" track).
 
-## Prerequisites.
+## Prerequisites
 
-## Programs
+### [Python 3](https://www.python.org/downloads/)
 
-Yes, that's boring, but you need to install tools on your computer :
-- [Python3](https://www.python.org/downloads/)
-- [Travis](https://github.com/travis-ci/travis.rb#installation)
+`python3` binary is the interpreter/runtime for the famous script language python. `kiwix-build` scripts being written in Python we need it to run them.
 
-If you are on macOs, you can install python3 using [Homebrew](https://brew.sh/) :
-```bash
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+On a Debian based GNU/Linux you can install it with:
+
+```
+sudo apt-get install python3
+```
+
+If you are on macOS, you can install `python3` using [Homebrew](https://brew.sh/):
+
+```
+bash /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew install python3
 ```
 
+### Ruby
+
+Yes, that's boring, but you need to install tools on your computer :
+- 
+- [Travis](https://github.com/travis-ci/travis.rb#installation)
+
+###  Kiwix-build
 
 Once python3 is installed, you can clone kiwix-build and ask python to install the python modules required by `build_custom_app.py` :
 ```bash
