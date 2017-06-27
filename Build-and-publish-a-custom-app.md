@@ -2,7 +2,7 @@ This explains how to build a ["custom app" for Android](https://play.google.com/
 
 ## Concepts
 - Everything will be build using [Travis](https://www.travis-ci.org/).
-- Check your custom app meta data in the [https://github.com/kiwix/kiwix-android-custom](Kiwix Android git repo for custom apps).
+- Check your custom app meta data in the [Kiwix Android git repo for custom apps](https://github.com/kiwix/kiwix-android-custom).
 - You then just have to order [Travis](https://www.travis-ci.org/) to build and publish the custom app of your choice.
 - The build process will upload all the APKs and companion file(s) for the custom app to the Android Play administration console (in the "alpha" track).
 
