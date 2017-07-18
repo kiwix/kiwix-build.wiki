@@ -54,10 +54,14 @@ For an arm64 build it will be `1171980`, for a x86 it will be `2171980` and so f
 
 Now we have the `VERSION_CODE`s to use, we can launch kiwix-build.
 
-We will also need a `CONTENT_VERSION_CODE` to version the content apk.
+We will also need a `CONTENT_VERSION_CODE` to version the companion file (the zim file).
 The default `CONTENT_VERSION_CODE` is the same of the `VERSION_CODE` for `arm` (so `171980`)
-As it never changes we can set it as environment variable :
+As it is common to all apks we can set it as environment variable :
 `export CONTENT_VERSION_CODE=171980`
+
+Last, we also need a `VERSION_NAME`. The version name is the version seen by the user.
+For wikimed, we use to have a version using the format "YYYY-MM", so, it should be something like "2017-07" :
+`export VERSION_NAME="2017-07"`
 
 For android-arm :  
 `VERSION_CODE=171980 ./kiwix-build.py --target-platform android_arm --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
@@ -101,12 +105,8 @@ And now, lets sign all apks:
 
 Now, we can upload the apks to google play console.
 
-
 You should have a valid google-api key to publish apk on kiwix account. If you don't, contact us.
 We will assume that the environment variable GOOGLE_API_KEY points to the key.
 
-`<VERSION>` is a free form string to set the version of the release. This is the version the end user will see.
-For wikimed, we use to have a version using the format "YYYY-MM", so, it should be something like "2017-07".
-
-`./build_custom_app.py --step publish --custom-app wikimed --google-api-key $GOOGLE_API_KEY --version <VERSION> --zim-path wikipedia_en_medicine_novid.zim --apk-dirs signed_apks --content-version-code $CONTENT_VERSION_CODE`
+`./build_custom_app.py --step publish --custom-app wikimed --google-api-key $GOOGLE_API_KEY --zim-path wikipedia_en_medicine_novid.zim --apk-dirs signed_apks --content-version-code $CONTENT_VERSION_CODE`
 
