@@ -113,5 +113,5 @@ You should have a valid google-api key to publish apk on kiwix account. If you d
 We will assume that the environment variable GOOGLE_API_KEY points to the key.
 The `wikipedia_en_medicine_novid.zim` is the path to the zim file we've downloaded at the beginning.
 
-`./build_custom_app.py --step publish --custom-app wikimed --google-api-key $GOOGLE_API_KEY --zim-path wikipedia_en_medicine_novid.zim --apk-dirs signed_apks --content-version-code $CONTENT_VERSION_CODE`
+`./build_custom_app.py --step publish --custom-app wikimed --google-api-key $GOOGLE_API_KEY --zim-path wikipedia_en_medicine_novid.zim --apks-dir signed_apks --content-version-code $CONTENT_VERSION_CODE`
 
