@@ -9,7 +9,11 @@ You also need to have all dependencies of `kiwix-build` installed.
 
 # Get zim file
 
-First you need the zim file that will be embedded in the custom app.
+To build the apks, you need to know the size of the zim file.
+As we will also need the zim file itself at the end to upload it to the play store, let's download it first.
+You can download it wherever you want, but you will need the zim file at the end of the process to upload it.
+We assume here that we just download it in the current directory.
+
 The exact zim file to use is up to you but you will probably want to get the default zim file associated to the customapp. (As `build-custom-app` does).
 The default zim is specified in the `info.json` file in the `custom-android-app` repository. For wikimed (), the url is https://download.kiwix.org/zim/wikipedia_en_medicine_novid.zim.
 
@@ -107,6 +111,7 @@ Now, we can upload the apks to google play console.
 
 You should have a valid google-api key to publish apk on kiwix account. If you don't, contact us.
 We will assume that the environment variable GOOGLE_API_KEY points to the key.
+The `wikipedia_en_medicine_novid.zim` is the path to the zim file we've downloaded at the beginning.
 
 `./build_custom_app.py --step publish --custom-app wikimed --google-api-key $GOOGLE_API_KEY --zim-path wikipedia_en_medicine_novid.zim --apk-dirs signed_apks --content-version-code $CONTENT_VERSION_CODE`
 
