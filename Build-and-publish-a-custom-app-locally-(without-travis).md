@@ -33,10 +33,10 @@ Be sure, that the zim size is lesser than 2Go.
 We will need to build a apk per android architecture. So we need to launch `kiwix-build` six times.
 
 Each apk need a specific `VERSION_CODE` and this version code depends on the actual date and the architecture of the apk.
-Its format is "AYYDDX" where:
+Its format is "AYYDDDX" where:
 - A is the index of the platform.
 - YY is the current year (17 for 2017)
-- DD is the current day of the year (number of days since start of the year)
+- DDD is the current day of the year (number of days since start of the year)
 - X is a extra number (starts at 0 and you must increment it you build **and publish** several times in the day)
 
 The index of the platform is given with this table :
