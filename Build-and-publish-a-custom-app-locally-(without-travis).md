@@ -68,24 +68,24 @@ For wikimed, we use to have a version using the format "YYYY-MM", so, it should 
 `export VERSION_NAME="2017-07"`
 
 For android-arm :  
-`VERSION_CODE=171980 ./kiwix-build.py --target-platform android_arm --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
+`VERSION_CODE=171980 kiwix-build --target-platform android --android-arch arm --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
 
 For android-arm64 :  
-`VERSION_CODE=1171980 ./kiwix-build.py --target-platform android_arm64 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
+`VERSION_CODE=1171980 kiwix-build --target-platform android --android-arch arm64 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
 
 For x86 :  
-`VERSION_CODE=2171980 ./kiwix-build.py --target-platform android_x86 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
+`VERSION_CODE=2171980 kiwix-build --target-platform android --android-arch x86 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
 
 For x86_64 :  
-`VERSION_CODE=3171980 ./kiwix-build.py --target-platform android_x86_64 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
+`VERSION_CODE=3171980 kiwix-build --target-platform android --android-arch x86_64 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
 
 For mips :  
-`VERSION_CODE=4171980 ./kiwix-build.py --target-platform android_mips --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
+`VERSION_CODE=4171980 kiwix-build --target-platform android --android-arch mips --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
 
 For mips_64 :  
-`VERSION_CODE=5171980 ./kiwix-build.py --target-platform android_mips64 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
+`VERSION_CODE=5171980 kiwix-build --target-platform android --android-arch mips64 --android-custom-app wikimed --zim-file-size $ZIM_SIZE kiwix-android-custom`
 
-Now, we have all apks in directories BUILD_android_*/kiwix-android-custom_wikimed/app/build/outputs/apk/app-wikimed-release-unsigned.apk
+Now, we have all apks in directories BUILD_android/kiwix-android-custom_wikimed/app/build/outputs/apk/wikimed/release/app-wikimed-release-unsigned.apk
 
 # Sign release apks.
 
