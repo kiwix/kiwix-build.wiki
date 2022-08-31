@@ -26,6 +26,8 @@ Go on appveyor project settings, environment section.
 Update `win_certificate_password` with `<certificate_pwd>`.\
 Update `win_certificate_secret` with `<secret_pwd>`.
 
+Be sure to keep the environment variables secret !
+
 ## Upload the new certificate
 
 Create a commit for this certificate change (`kiwix.pfx.enc`) and create a PR for this.
