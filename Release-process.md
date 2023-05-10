@@ -40,3 +40,12 @@ Creating release of each project does NOT trigger a build or publication of the 
 To do so, you must update the file https://github.com/kiwix/kiwix-build/blob/master/kiwixbuild/versions.py to tell what we want to build.
 Follow carefully the comment in `versions.py` as it is what will define what is the release and what to build.
 Once you have made a commit with a up to date "definition" of the release, you must tag the kiwix-build project with a tag `r_<number>` and push it (the number is not important in itself be we follow a increasing number scheme).
+
+## Flatpak release
+
+The release process of kiwix-desktop flatpak starts the same way that any other releases.
+You have to update the `versions.py` file and create a tag as describe above.
+However, for the publication of the release on flathub, extra steps are needed.
+- kiwix-build will push a branch in the repository https://github.com/flathub/org.kiwix.desktop, you must make a PR associated to this branch.
+- Once the PR is merged, Flathub's buildbot will launch a new build, you can find it in https://buildbot.flathub.org/#/apps/org.kiwix.desktop
+- The new build will be published automatically on Flathub 🎉 
