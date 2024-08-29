@@ -1,6 +1,10 @@
 We have recently port kiwix-build to work on Windows.
 This page explain how to setup a development environment to build kiwix/openzim project on Windows.
 
+## Convention
+
+As explained later, we assume you are using `git-bash` and so are using a "unix" shell.
+We follow the same convention: Every command given start with a `$`. You must not enter it.
 
 ## Installing dependencies
 
@@ -31,6 +35,19 @@ Get the community version from https://visualstudio.microsoft.com/fr/vs/communit
 
 You need to install only the component "Desktop development in C++" to have compiler installed. But you may want to install editor if you which too.
 
+### Qt
+
+You need Qt to compile kiwix-desktop
+Get it from https://www.qt.io/download-open-source
+
+Be sure to select:
+- `Qt -> Qt 5.15.2 -> MSVC 2019 64-bit`
+- `Qt -> Qt 5.15.2 -> Qt WebEngine`
+
+Yes, it is MSVC 2019 and we have install 2022. But there is no Qt 2022, and it seems to work.
+This should also work with Qt 6, but I have not tested it.
+
+
 ### Chocolatey
 
 There is few other tools to install. We use chocolatey package manager to install them.
@@ -59,10 +76,27 @@ $ pip install -e kiwix-build
 
 To be able to run kiwix-build (and kiwix-build able to found msvc compiler), you must setup the env.
 
-In application launcher, search for `x64 Native Tools Command Prompt for VS 2022` and launch it.
-It will setup the env.
-On done, from the open terminal, you can launch git-bash (`<git install path>/bin/git-bash.exe`) if you which.
-You can close the `x64 Native Tools Command Prompt for VS 2022` window after launching git-bash.
+There is two envs to set in the same time: MSVC and Qt
+
+### MSVC
+
+From CMD (not git-bash), run `<Visual Studio install dir>\2022\Community\VC\Auxiliary\Build\vcvarsall.bat`
+
+You can also search for `x64 Native Tools Command Prompt for VS 2022` in application launcher and launch it. It will call `vcvarsall.bat` for you.
+
+Once MSVC env setup, you can call git bash from there : `<git install path>/bin/git-bash.exe`
+
+### Qt
+
+You need to add bin directory of Qt to the PATH (in git-bash):
+```
+export PATH=`<QT install dir>/msvc2019_64/bin:$PATH`
+```
+
+As for MSVC, you can directly launch `Qt 5.15.2 (MSVC 2019 64-bit)`. It will set Qt env for you.
+But you will have to call `vcvarsall.bat` yourself (before launching git-bash)
+
+Once git-bash launch, you can close any other intermediate cmd used.
 
 Kiwix-build create a lot of directory when launch. I recommend you to create a working directory and launch kiwix-build from there:
 ```
