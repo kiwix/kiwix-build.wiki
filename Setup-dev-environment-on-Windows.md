@@ -1,10 +1,10 @@
-We have recently port kiwix-build to work on Windows.
-This page explain how to setup a development environment to build kiwix/openzim project on Windows.
+We have ported kiwix-build to work on Windows.
+This page explains how to setup a development environment to build kiwix/openzim project on Windows.
 
 ## Convention
 
 As explained later, we assume you are using `git-bash` and so are using a "unix" shell.
-We follow the same convention: Every command given start with a `$`. You must not enter it.
+We follow the same convention: Every command given starts with a `$`. You must not enter it.
 
 ## Installing dependencies
 
@@ -22,18 +22,17 @@ kiwix-build use git to clone repository.
 Install Git from https://gitforwindows.org/
 Same as for python, be sure to check the option "Add to PATH"
 
-This is not strictly necessary but highly recommended, also install git-bash to have a better shell.
-Instead explicitly stated, you can use git-bash instead of CMD/Powershell tool.
-This documentation assume you are using git-bash and give command for it (shell format).
-You can still use CMD/Powershell if you which to.
+While not strictly necessary, it is highly recommended to install Git Bash for a better shell experience.
+Unless otherwise stated, this documentation assumes you are using Git Bash and provides commands in the shell format.
+You can still use CMD or PowerShell if you prefer, but Git Bash is recommended for consistency with the commands shown.
 
 ### Visual Studio
 
-We don't use visual studio solution to build our project but we use msvc compiler.
+We don’t use Visual Studio solutions to build our project. Instead, we use the MSVC compiler.
 
 Get the community version from https://visualstudio.microsoft.com/fr/vs/community/
 
-You need to install only the component "Desktop development in C++" to have compiler installed. But you may want to install editor if you which too.
+Only the “Desktop development with C++” component is required to install the compiler. However, if you’d like, you can also install the Visual Studio editor.
 
 ### Qt
 
@@ -44,8 +43,9 @@ Be sure to select:
 - `Qt -> Qt 5.15.2 -> MSVC 2019 64-bit`
 - `Qt -> Qt 5.15.2 -> Qt WebEngine`
 
-Yes, it is MSVC 2019 and we have install 2022. But there is no Qt 2022, and it seems to work.
-This should also work with Qt 6, but I have not tested it.
+* Keep in mind that these options might be hidden.
+
+Although we use MSVC 2022, there is no corresponding version of Qt, but Qt 5.15.2 works fine with MSVC 2019. Qt 6 should also work, but hasn’t been tested.
 
 
 ### Chocolatey
@@ -74,7 +74,7 @@ $ pip install -e kiwix-build
 
 ## Launching kiwix-build.
 
-To be able to run kiwix-build (and kiwix-build able to found msvc compiler), you must setup the env.
+To be able to run kiwix-build (and for it to find the MSVC compiler), you must setup the env.
 
 There is two envs to set in the same time: MSVC and Qt
 
@@ -96,9 +96,9 @@ export PATH=`<QT install dir>/msvc2019_64/bin:$PATH`
 As for MSVC, you can directly launch `Qt 5.15.2 (MSVC 2019 64-bit)`. It will set Qt env for you.
 But you will have to call `vcvarsall.bat` yourself (before launching git-bash)
 
-Once git-bash launch, you can close any other intermediate cmd used.
+Once git-bash launches, you can close any other intermediate cmd used.
 
-Kiwix-build create a lot of directory when launch. I recommend you to create a working directory and launch kiwix-build from there:
+Kiwix-build creates a lot of directories when launched. I recommend you to create a working directory and launch kiwix-build from there:
 ```
 $ mkdir WDIR
 $ cd WDIR
@@ -106,15 +106,15 @@ $ kiwix-build <option>
 ```
 
 
-### configuration
+### Configuration
 
-kiwix-build can build using different configuration. On Windows, and for now, only the config `native_static` is working.
+kiwix-build can build using different configurations. On Windows, and for now, only the config `native_static` is working.
 So always pass the option `--config native_static`.
 
 ### Compile
 
-To projects you can compile are `libzim`, `libkiwix`, `zim-tools` and `kiwix-desktop`.
-`kiwix-tools` also exists but is broken. You can try to run it and fix kiwix-tools (PR are welcomed)
+The projects you can compile are `libzim`, `libkiwix`, `zim-tools', `kiwix-desktop` and
+`kiwix-tools`.
 
 ```
 $ kiwix-build zim-tools --config native_static
@@ -122,16 +122,16 @@ $ kiwix-build zim-tools --config native_static
 
 kiwix-build will download all dependencies, setup sources and compile zim-tools and with all its dependencies.
 
-Installed binary can be found in directory `BUILD_native_static/INSTALL/bin`.
+The installed binary can be found in the directory `BUILD_native_static/INSTALL/bin`.
 
 ### Hacking project.
 
 You are free to modify code in `SOURCE` directory.
-Our project (`libzim`, `libkiwix`, `zim-tools`, `kiwix-tools` and `kiwix-desktop`) are git cloned, so you can create branch, commit and so
+Our projects (`libzim`, `libkiwix`, `zim-tools`, `kiwix-tools` and `kiwix-desktop`) are git cloned, so you can create branch, commit and so
 
 
-When relaunching kiwix-build, it rebuild our projects. It can takes time and may be not necessary.
-You can pass the option `--build-nodeps` to build only the project:
+When relaunching kiwix-build, it rebuilds our projects. It can take time and may not be necessary.
+You can pass the option `--build-nodeps` to build only the specified project:
 ```
 $ kiwix-build zim-tools --config native_static --build-nodeps
 ```
