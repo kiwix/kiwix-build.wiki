@@ -113,7 +113,7 @@ So always pass the option `--config native_static`.
 
 ### Compile
 
-The projects you can compile are `libzim`, `libkiwix`, `zim-tools', `kiwix-desktop` and
+The projects you can compile are `libzim`, `libkiwix`, `zim-tools`, `kiwix-desktop` and
 `kiwix-tools`.
 
 ```
