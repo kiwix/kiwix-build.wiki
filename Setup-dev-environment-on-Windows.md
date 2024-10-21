@@ -37,7 +37,12 @@ Only the “Desktop development with C++” component is required to install the
 ### Qt
 
 You need Qt to compile kiwix-desktop
-Get it from https://www.qt.io/download-open-source
+
+#### Method 1: install Qt via Qt Online Installer
+
+This method requires a Qt Account (it can be created while running the installer). The other method doesn't impose anything like that on you.
+ 
+Get the Qt Online Installer from https://www.qt.io/download-open-source
 
 Be sure to select:
 - `Qt -> Qt 5.15.2 -> MSVC 2019 64-bit`
@@ -47,6 +52,19 @@ Be sure to select:
 
 Although we use MSVC 2022, there is no corresponding version of Qt, but Qt 5.15.2 works fine with MSVC 2019. Qt 6 should also work, but hasn’t been tested.
 
+#### Method 2: install Qt via `aqt`
+
+Perform this step after having installed python (and optionally having created and activated a virtual env).
+
+* Install [`aqtinsall`](https://github.com/miurahr/aqtinstall)
+    ```
+    python -m pip install aqtinstall
+    ```
+* Install Qt (run this command inside the directory where you want Qt to be installed or use an additional `--outputdir` option)
+
+    ```
+    aqt install-qt windows desktop 5.15.2 win64_msvc2019_64 -m qtwebengine
+    ```
 
 ### Chocolatey
 
