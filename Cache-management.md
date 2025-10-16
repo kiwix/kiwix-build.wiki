@@ -34,6 +34,6 @@ class Source(ReleaseDownload):
 - The optional third argument is the url of the archive. If this is not specified, it will download the archive from http://download.kiwix.org/dev/ (using the archive name).
 
 
-## Update the `base_deps_meta_version`
+### Update the `base_deps_meta_version`
 
 Base dependencies are cached. And so they are not rebuild by the CI every time. To invalidate the cache, kiwix-build use the variable `base_deps_meta_version` (in https://github.com/kiwix/kiwix-build/blob/master/kiwixbuild/versions.py) . If you want to rebuild everything with the new version of the dependency (and you want), you also need to update the `base_deps_meta_version`.
