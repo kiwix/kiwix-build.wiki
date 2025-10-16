@@ -2,9 +2,9 @@ Compiled dependencies are cached at https://tmp.kiwix.org/ci. That means that, a
 
 The cache has two kinds of files:
 
-    Base deps: this provides compiled versions of all external dependencies and compilation tools. This cache is only used by kiwix-build. Base deps cache files are created and uploaded by kiwix-build each time the expected cache file is not available (in a brancht too). Base deps are versioned at `kiwixbuild/versions.py` (look at variable called `base_deps_meta_version`).
+* Base deps: this provides compiled versions of all external dependencies and compilation tools. This cache is only used by kiwix-build. Base deps cache files are created and uploaded by kiwix-build each time the expected cache file is not available (in a brancht too). Base deps are versioned at `kiwixbuild/versions.py` (look at variable called `base_deps_meta_version`).
 
-    Deps: this provides compiled versions of all dependencies for a specific project. This cache is only used by the the non-kiwix-build projects (libzim, libkiwix, zim-tools, kiwix-tools, ...). Deps cache files are always uploaded by the kiwix-build CI running on `main`. If you are in a branch, then the deps files will still be uploaded, but in a sub-directory. Deps files cache is, to a large extend, inherited from current base deps. Non-kiwix-build project used a custom GitHub action to download the deps file, see https://github.com/kiwix/kiwix-build/tree/main/actions/dl_deps_archive.
+* Deps: this provides compiled versions of all dependencies for a specific project. This cache is only used by the the non-kiwix-build projects (libzim, libkiwix, zim-tools, kiwix-tools, ...). Deps cache files are always uploaded by the kiwix-build CI running on `main`. If you are in a branch, then the deps files will still be uploaded, but in a sub-directory. Deps files cache is, to a large extend, inherited from current base deps. Non-kiwix-build project used a custom GitHub action to download the deps file, see https://github.com/kiwix/kiwix-build/tree/main/actions/dl_deps_archive.
 
 ## Change dependencies version
 
