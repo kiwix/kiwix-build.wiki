@@ -5,11 +5,13 @@ Kiwix CI/CD.
 
 Base dependencies are tarballs where third party dependencies are
 pre-compiled. The purpose of this is to speed-up Kiwix Build own
-CI. They are available [here](http://tmp.kiwix.org/ci/).
+CI and to some extend CD. They are available [here](http://tmp.kiwix.org/ci/).
 
 Each time we use the CI/CD of Kiwix Build, it is checked if an
 appropriate base dependency tarball is available. If "yes" it is
-downloaded and used, otherwise it will be built and uploaded.
+downloaded and used, otherwise it will be built and uploaded. Important, 
+this does not apply in case of a triggered release (libzim, libkiwix, ...) 
+because then the base dependencies are not downloaded but systematically rebuilt.
 
 If you need to create a new tarball you can either:
 * PREFERED: Increment the version number of them in `kiwixbuild/versions.py` a
